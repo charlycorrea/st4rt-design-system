@@ -1,0 +1,158 @@
+:root {
+  /* =========================
+     ST4RT Design System v1
+     Core tokens (non-destructive)
+     ========================= */
+
+  /* Colors */
+  --st4rt-color-bg: #0b0d10;
+  --st4rt-color-surface-dark: #111317;
+  --st4rt-color-surface-accent: #d8f213;
+  --st4rt-color-text-primary: #f2f2f2;
+  --st4rt-color-text-muted: rgba(242, 242, 242, 0.78);
+  --st4rt-color-text-secondary: #cfd6dd;
+  --st4rt-color-border-base: #000000;
+  --st4rt-color-accent-hover-soft: #e4f2ae;
+  --st4rt-color-overlay-dark-35: rgba(0, 0, 0, 0.35);
+  --st4rt-color-overlay-dark-55: rgba(0, 0, 0, 0.55);
+
+  /* Typography */
+  --st4rt-font-size-display-l: 56px;
+  --st4rt-font-size-display-m: 44px;
+  --st4rt-font-size-body-m: 16px;
+  --st4rt-font-size-body-s: 14px;
+  --st4rt-font-size-kicker: 12px;
+
+  --st4rt-font-weight-body: 400;
+  --st4rt-font-weight-medium: 500;
+  --st4rt-font-weight-bold: 700;
+  --st4rt-font-weight-display: 800;
+
+  --st4rt-line-height-display-tight: 0.95;
+  --st4rt-line-height-heading: 1.05;
+  --st4rt-line-height-body-compact: 1.35;
+  --st4rt-line-height-body: 1.45;
+
+  --st4rt-letter-spacing-display: -0.02em;
+  --st4rt-letter-spacing-kicker: 0.22em;
+
+  /* Spacing scale (flexible default) */
+  --st4rt-space-8: 8px;
+  --st4rt-space-12: 12px;
+  --st4rt-space-16: 16px;
+  --st4rt-space-24: 24px;
+  --st4rt-space-32: 32px;
+  --st4rt-space-40: 40px;
+  --st4rt-space-56: 56px;
+
+  /* Button base */
+  --st4rt-btn-font-weight: 700;
+  --st4rt-btn-radius: 0;
+  --st4rt-btn-py: 12px;
+  --st4rt-btn-px: 22px;
+  --st4rt-btn-transform-y-hover: -1px;
+  --st4rt-btn-transition-duration: 0.18s;
+  --st4rt-btn-transition-ease: ease;
+}
+
+/* =========================
+   Typography utility classes
+   (class-only, no tag overrides)
+   ========================= */
+.st4rt-type-display-l {
+  font-size: var(--st4rt-font-size-display-l);
+  font-weight: var(--st4rt-font-weight-display);
+  line-height: var(--st4rt-line-height-display-tight);
+  letter-spacing: var(--st4rt-letter-spacing-display);
+}
+
+.st4rt-type-display-m {
+  font-size: var(--st4rt-font-size-display-m);
+  font-weight: var(--st4rt-font-weight-display);
+  line-height: var(--st4rt-line-height-display-tight);
+  letter-spacing: var(--st4rt-letter-spacing-display);
+}
+
+.st4rt-type-body-m {
+  font-size: var(--st4rt-font-size-body-m);
+  font-weight: var(--st4rt-font-weight-body);
+  line-height: var(--st4rt-line-height-body);
+}
+
+.st4rt-type-body-s {
+  font-size: var(--st4rt-font-size-body-s);
+  font-weight: var(--st4rt-font-weight-body);
+  line-height: var(--st4rt-line-height-body-compact);
+}
+
+.st4rt-type-kicker {
+  font-size: var(--st4rt-font-size-kicker);
+  font-weight: var(--st4rt-font-weight-bold);
+  line-height: 1;
+  letter-spacing: var(--st4rt-letter-spacing-kicker);
+  text-transform: uppercase;
+}
+
+/* =========================
+   Layout helpers
+   ========================= */
+.st4rt-halign-left { align-items: flex-start; text-align: left; }
+.st4rt-halign-center { align-items: center; text-align: center; }
+.st4rt-halign-right { align-items: flex-end; text-align: right; }
+
+.st4rt-valign-top { justify-content: flex-start; }
+.st4rt-valign-center { justify-content: center; }
+.st4rt-valign-bottom { justify-content: flex-end; }
+
+/* =========================
+   Richtext reset helper
+   (opt-in class only)
+   ========================= */
+.st4rt-richtext-reset p {
+  margin: 0;
+}
+
+.st4rt-richtext-reset p + p {
+  margin-top: var(--st4rt-space-12);
+}
+
+/* =========================
+   Button base helper
+   (opt-in class only)
+   ========================= */
+.st4rt-btn-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--st4rt-space-8);
+
+  padding: var(--st4rt-btn-py) var(--st4rt-btn-px);
+  border-radius: var(--st4rt-btn-radius);
+
+  font-weight: var(--st4rt-btn-font-weight);
+  text-decoration: none;
+  cursor: pointer;
+
+  transition:
+    background-color var(--st4rt-btn-transition-duration) var(--st4rt-btn-transition-ease),
+    color var(--st4rt-btn-transition-duration) var(--st4rt-btn-transition-ease),
+    border-color var(--st4rt-btn-transition-duration) var(--st4rt-btn-transition-ease),
+    transform var(--st4rt-btn-transition-duration) var(--st4rt-btn-transition-ease);
+}
+
+.st4rt-btn-base:hover {
+  transform: translateY(var(--st4rt-btn-transform-y-hover));
+}
+
+/* =========================
+   Reduced motion support
+   ========================= */
+@media (prefers-reduced-motion: reduce) {
+  .st4rt-btn-base {
+    transition: none;
+  }
+
+  .st4rt-btn-base:hover {
+    transform: none;
+  }
+}
